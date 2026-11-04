@@ -2,7 +2,7 @@
 
 import { Fragment, useState, useRef, useEffect } from "react"
 import { useQuery } from "@tanstack/react-query"
-import type { ShopItem, ShopItemConfigUpdate, ShipByVoucher, FansPriceUpdate, ItemEditMaterial } from "@/lib/api/items"
+import type { ShopItem, ShopItemConfigUpdate, ShipByVoucher, FansPriceUpdate, ItemEditMaterial, ShopItemDataS } from "@/lib/api/items"
 import { getVoucherKinds } from "@/lib/api/items"
 import type { ShipStage } from "@/components/items/config"
 import {
@@ -21,6 +21,7 @@ import { ItemActionButtons } from "@/components/items/parts/ItemActionButtons"
 import type { RepriceSubmit } from "@/components/items/parts/RepricingDialog"
 import type { FansPriceSubmit } from "@/components/items/parts/FansPriceDialog"
 import { ConfigStatusCell } from "@/components/items/parts/ConfigStatusCell"
+import { ItemShowStatsCell } from "@/components/items/parts/ItemShowStatsCell"
 import { ShipConfigModal } from "@/components/items/parts/ShipConfigModal"
 import { LoadingSpinner } from '@/components/ui/feedback/LoadingSpinner'
 import { ErrorBanner } from '@/components/ui/feedback/ErrorBanner'
@@ -31,7 +32,7 @@ import { DataTable, type DataTableColumn } from '@/components/ui/data/DataTable'
 /**
 此处等宽设置，严禁修改，仅允许增加或减少列数
  */
-const ITEMS_GRID_COLS = '1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr'
+const ITEMS_GRID_COLS = '1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr'
 
 /** 「发货/赠送」列内的三个子阶段（顺序：付款后发货 → 收货后赠送 → 评价后赠送） */
 const DELIVERY_STAGES: { stage: ShipStage; label: string }[] = [
@@ -43,6 +44,8 @@ const DELIVERY_STAGES: { stage: ShipStage; label: string }[] = [
 interface ItemsTabProps {
   isMobile: boolean
   data: ShopItem[] | undefined
+  /** 商品近 30 天数据，键为 gid 字符串；缺失表示暂无统计 */
+  shows: Record<string, ShopItemDataS>
   isLoading: boolean
   error: unknown
   itemKeywordCounts: Record<string, number>
@@ -102,6 +105,7 @@ interface ItemsTabProps {
 export function ItemsTab({
   isMobile,
   data,
+  shows,
   isLoading,
   error,
   itemKeywordCounts,
@@ -283,6 +287,16 @@ export function ItemsTab({
           onSetFansPrice={handleSetFansPrice}
         />
       ),
+    },
+    {
+      key: 'showStats',
+      header: (
+        <span title="近30天累计：曝光次数/浏览次数/想要人数/支付订单数">
+          曝光/浏览/想要/支付
+        </span>
+      ),
+      align: 'center',
+      render: (item) => <ItemShowStatsCell stats={shows[String(item.gid)]} />,
     },
     {
       key: 'actions',

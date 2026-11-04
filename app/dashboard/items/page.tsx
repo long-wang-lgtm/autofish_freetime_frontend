@@ -19,7 +19,7 @@ function ItemsPageContent() {
     totalItems,
     isRefreshing,
     accountsData,
-    data, isLoading, error, refetch,
+    data, shows, isLoading, error, refetch,
     keywordsLoading, keywordsError,
     keywordRules,
     rulesStats,
@@ -75,6 +75,7 @@ function ItemsPageContent() {
         <ItemsTab
           isMobile={isMobile}
           data={data}
+          shows={shows}
           isLoading={isLoading}
           error={error}
           itemKeywordCounts={itemKeywordCounts}

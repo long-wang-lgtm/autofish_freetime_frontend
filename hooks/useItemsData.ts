@@ -30,6 +30,8 @@ export function useItemsData({ filters, page, pageSize }: UseItemsDataParams) {
   })
 
   const data = listData?.items
+  // 近 30 天数据摘要：键为 gid 字符串，缺失表示该商品没有统计行
+  const shows = listData?.shows ?? {}
   const totalItems = listData?.total ?? 0
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize))
 
@@ -47,6 +49,7 @@ export function useItemsData({ filters, page, pageSize }: UseItemsDataParams) {
   return {
     accountsData,
     data,
+    shows,
     isLoading,
     error,
     refetch,

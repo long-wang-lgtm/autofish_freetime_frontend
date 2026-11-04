@@ -115,12 +115,30 @@ export interface ShopItem {
   rulesCount: number | null
 }
 
+/**
+ * 商品近 30 天数据摘要（列表响应里 shows 的值）。
+ *
+ * 后端 /items/list 对每个商品的日维度数据（showPv / ipv / chatUv / payOrdCnt）
+ * 做近 30 天求和，只有存在统计行的商品才会出现在 shows 里。
+ */
+export interface ShopItemDataS {
+  showCount: number      // 曝光次数
+  lookCount: number      // 浏览次数
+  wantCount: number      // 想要人数（后端取 chatUv）
+  payOrdCount: number    // 支付订单数
+}
+
 /** 商品列表分页响应 */
 export interface ShopItemListResponse {
   total: number
   page: number
   size: number
   items: ShopItem[]
+  /**
+   * 商品数据摘要：键是 gid 字符串（JSON 对象键必为字符串），只包含当前页
+   * 有统计行的商品。缺失表示近 30 天没有统计行，不等同于 0。
+   */
+  shows: Record<string, ShopItemDataS>
 }
 
 // ═══════════════════════════════════════════════════════════════

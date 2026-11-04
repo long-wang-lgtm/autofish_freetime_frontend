@@ -33,7 +33,7 @@ export function useItemsPage() {
   // —— 数据获取 ——
   const {
     accountsData,
-    data, isLoading, error, refetch,
+    data, shows, isLoading, error, refetch,
     totalItems, totalPages,
     keywordRules, keywordsLoading, keywordsError, rulesStats, itemKeywordCounts,
   } = useItemsData({ filters, page, pageSize })
@@ -70,7 +70,7 @@ export function useItemsPage() {
     isRefreshing,
     // 查询结果
     accountsData,
-    data, isLoading, error, refetch,
+    data, shows, isLoading, error, refetch,
     keywordsLoading, keywordsError,
     // 关键词数据
     keywordRules,
