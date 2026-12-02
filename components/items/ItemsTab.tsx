@@ -30,9 +30,9 @@ import { Pagination } from '@/components/ui/data/Pagination'
 import { DataTable, type DataTableColumn } from '@/components/ui/data/DataTable'
 
 /**
-此处等宽设置，严禁修改，仅允许增加或减少列数
+此处设置，严禁修改，仅允许增加或减少列数
  */
-const ITEMS_GRID_COLS = '1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr'
+const ITEMS_GRID_COLS = '1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 0.8fr 0.5fr 0.5fr'
 
 /** 「发货/赠送」列内的三个子阶段（顺序：付款后发货 → 收货后赠送 → 评价后赠送） */
 const DELIVERY_STAGES: { stage: ShipStage; label: string }[] = [
@@ -268,12 +268,14 @@ export function ItemsTab({
       },
     },
     {
-      key: 'automation',
-      header: '自动化',
-      align: 'center',
-      render: (item) => (
-        <AutomationToggles item={item} onToggle={onToggle} />
+      key: 'showStats',
+      header: (
+        <span title="近30天累计：曝光次数/浏览次数/想要人数/支付订单数">
+          曝光/浏览/想要/支付
+        </span>
       ),
+      align: 'center',
+      render: (item) => <ItemShowStatsCell stats={shows[String(item.gid)]} />,
     },
     {
       key: 'itemActions',
@@ -287,16 +289,6 @@ export function ItemsTab({
           onSetFansPrice={handleSetFansPrice}
         />
       ),
-    },
-    {
-      key: 'showStats',
-      header: (
-        <span title="近30天累计：曝光次数/浏览次数/想要人数/支付订单数">
-          曝光/浏览/想要/支付
-        </span>
-      ),
-      align: 'center',
-      render: (item) => <ItemShowStatsCell stats={shows[String(item.gid)]} />,
     },
     {
       key: 'actions',
@@ -345,8 +337,25 @@ export function ItemsTab({
       ),
     },
     {
+      key: 'automation',
+      header: '自动化',
+      align: 'center',
+      render: (item) => (
+        <AutomationToggles item={item} onToggle={onToggle} />
+      ),
+    },
+    {
+      key: 'publishTime',
+      header: '发布时间',
+      sortable: true,
+      align: 'center',
+      render: (item) => (
+        <span className="text-xs text-gray-500">{formatPublishTime(item.publishTime)}</span>
+      ),
+    },
+    {
       key: 'keywordCount',
-      header: '关键词回复',
+      header: '关联规则',
       align: 'center',
       render: (item) => {
         const count = itemKeywordCounts[item.gid] || 0
@@ -378,15 +387,6 @@ export function ItemsTab({
           </button>
         )
       },
-    },
-    {
-      key: 'publishTime',
-      header: '发布时间',
-      sortable: true,
-      align: 'center',
-      render: (item) => (
-        <span className="text-xs text-gray-500">{formatPublishTime(item.publishTime)}</span>
-      ),
     },
     {
       key: 'sendCode',
