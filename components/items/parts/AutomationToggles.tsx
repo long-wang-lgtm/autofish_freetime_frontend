@@ -1,6 +1,6 @@
 "use client"
 
-import { Bot, Truck, Upload } from "lucide-react"
+import { Sparkles, Truck, Upload } from "lucide-react"
 import type { ShopItem } from "@/lib/api/items"
 import { IconToggle } from "./IconToggle"
 
@@ -21,15 +21,7 @@ export function AutomationToggles({ item, onToggle }: AutomationTogglesProps) {
 
   return (
     <div className="flex items-center gap-0.5">
-      <IconToggle
-        active={item.auto_ai_reply}
-        activeClass="text-purple-500 bg-purple-50"
-        title={item.auto_ai_reply ? "AI回复：开" : "AI回复：关"}
-        onClick={() => onToggle(item, "auto_ai_reply")}
-      >
-        <Bot className="w-4 h-4" />
-      </IconToggle>
-
+      
       <IconToggle
         active={item.auto_ship}
         activeClass="text-green-500 bg-green-50"
@@ -37,6 +29,15 @@ export function AutomationToggles({ item, onToggle }: AutomationTogglesProps) {
         onClick={() => onToggle(item, "auto_ship")}
       >
         <Truck className="w-4 h-4" />
+      </IconToggle>
+
+      <IconToggle
+        active={item.auto_ai_reply}
+        activeClass="text-cyan-500 bg-cyan-50"
+        title={item.auto_ai_reply ? "AI回复：开" : "AI回复：关"}
+        onClick={() => onToggle(item, "auto_ai_reply")}
+      >
+        <Sparkles className="w-4 h-4" />
       </IconToggle>
 
       <IconToggle
