@@ -23,7 +23,6 @@ function ItemsPageContent() {
     keywordsLoading, keywordsError,
     keywordRules,
     rulesStats,
-    itemKeywordCounts,
     configMutation,
     shelfMutation,
     deleteMutation,
@@ -78,7 +77,6 @@ function ItemsPageContent() {
           shows={shows}
           isLoading={isLoading}
           error={error}
-          itemKeywordCounts={itemKeywordCounts}
           page={page}
           totalPages={totalPages}
           totalItems={totalItems}

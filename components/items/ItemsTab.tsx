@@ -48,7 +48,6 @@ interface ItemsTabProps {
   shows: Record<string, ShopItemDataS>
   isLoading: boolean
   error: unknown
-  itemKeywordCounts: Record<string, number>
   page: number
   totalPages: number
   totalItems: number
@@ -108,7 +107,6 @@ export function ItemsTab({
   shows,
   isLoading,
   error,
-  itemKeywordCounts,
   page,
   totalPages,
   totalItems,
@@ -358,7 +356,8 @@ export function ItemsTab({
       header: '关联规则',
       align: 'center',
       render: (item) => {
-        const count = itemKeywordCounts[item.gid] || 0
+        // ruleCount 由后端 /items/list 用 Count(rules__id) 聚合返回
+        const count = item.ruleCount ?? 0
         return (
           <button
             onClick={() => setKeywordItem(item)}
@@ -445,7 +444,7 @@ export function ItemsTab({
               <MobileProductCard
                 key={item.gid}
                 item={item}
-                keywordCount={itemKeywordCounts[item.gid] || 0}
+                keywordCount={item.ruleCount ?? 0}
                 onToggle={onToggle}
                 onEdit={() => setEditingItem(item)}
                 onKeywordClick={() => setKeywordItem(item)}

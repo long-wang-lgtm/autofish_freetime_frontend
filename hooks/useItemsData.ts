@@ -35,16 +35,13 @@ export function useItemsData({ filters, page, pageSize }: UseItemsDataParams) {
   const totalItems = listData?.total ?? 0
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize))
 
-  // 关键词规则
+  // 关键词规则（回复规则 Tab 使用；商品行的规则数直接取 ShopItem.ruleCount）
   const {
     rules: keywordRules,
     isLoading: keywordsLoading,
     error: keywordsError,
     stats: rulesStats,
   } = useKeywords()
-
-  // 计算每个商品的规则数量（ReplyRule 无 gids 字段，暂用空对象；后续 Phase 补充）
-  const itemKeywordCounts: Record<string, number> = {}
 
   return {
     accountsData,
@@ -59,6 +56,5 @@ export function useItemsData({ filters, page, pageSize }: UseItemsDataParams) {
     keywordsLoading,
     keywordsError,
     rulesStats,
-    itemKeywordCounts,
   }
 }

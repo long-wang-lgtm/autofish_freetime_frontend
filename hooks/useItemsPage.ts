@@ -35,7 +35,7 @@ export function useItemsPage() {
     accountsData,
     data, shows, isLoading, error, refetch,
     totalItems, totalPages,
-    keywordRules, keywordsLoading, keywordsError, rulesStats, itemKeywordCounts,
+    keywordRules, keywordsLoading, keywordsError, rulesStats,
   } = useItemsData({ filters, page, pageSize })
 
   // —— 变更操作 ——
@@ -75,7 +75,6 @@ export function useItemsPage() {
     // 关键词数据
     keywordRules,
     rulesStats,
-    itemKeywordCounts,
     // 变更操作
     configMutation,
     shelfMutation,
