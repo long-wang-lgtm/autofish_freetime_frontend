@@ -12,6 +12,7 @@ import { fetchApi } from "@/lib/utils/api"
 /** 关键词回复规则 — 对应后端 ReplyItemRuleSchema */
 export interface ReplyRule {
   id: number
+  desc: string | null
   keyword: string[]
   keyType: "predefined" | "custom"
   matchType: "exact" | "fuzzy" | "regex"
@@ -206,7 +207,7 @@ export function formatRuleKeyword(
     }
     return ""
   }
-  return rule.keyword.join("，")
+  return rule.keyword.join("; ")
 }
 
 /**

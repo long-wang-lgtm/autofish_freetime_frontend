@@ -75,6 +75,9 @@ export function RuleTable({
               关键词/消息
             </th>
             <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              说明
+            </th>
+            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               回复内容
             </th>
             <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -116,13 +119,9 @@ export function RuleTable({
                   <div className="text-sm font-medium text-gray-900">
                     {formatRuleKeyword(rule, prefLabels)}
                   </div>
-                  {rule.keyType === "custom" && rule.keyword.length > 0 && (
-                    <div className="text-xs text-gray-500 font-mono">
-                      {rule.keyword.join("，").length > 20
-                        ? rule.keyword.join("，").slice(0, 20) + "..."
-                        : rule.keyword.join("，")}
-                    </div>
-                  )}
+                </td>
+                <td className="px-4 py-3 text-sm text-gray-900">
+                  { rule.desc || '' }
                 </td>
                 <td className="px-4 py-3">
                   <div className="text-sm text-gray-700 max-w-xs truncate">

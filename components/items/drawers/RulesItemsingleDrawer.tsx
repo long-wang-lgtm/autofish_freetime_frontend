@@ -27,6 +27,12 @@ interface KeywordDrawerProps {
   onClose: () => void
 }
 
+const matchTypeLabels: Record<string, string> = {
+  exact: "精确匹配",
+  fuzzy: "模糊匹配",
+  regex: "正则匹配",
+}
+
 export function KeywordDrawer({ item, open, onClose }: KeywordDrawerProps) {
   const queryClient = useQueryClient()
   const { addToast } = useToast()
@@ -229,20 +235,14 @@ export function KeywordDrawer({ item, open, onClose }: KeywordDrawerProps) {
               >
                 {rule.enabled ? "启用" : "禁用"}
               </span>
-              <span
-                className={`px-1.5 py-0.5 text-xs rounded-full ${
-                  linked
-                    ? "bg-blue-100 text-blue-700"
-                    : "bg-gray-100 text-gray-500"
-                }`}
-              >
-                {linked ? "已关联" : "可绑定"}
-              </span>
               <span className="text-sm font-medium text-gray-900">
                 {formatRuleKeyword(rule, prefLabels)}
               </span>
               <span className="text-xs text-gray-400">
-                {rule.keyType === "predefined" ? "预定义" : rule.matchType}
+                {rule.keyType === "predefined" ? "预定义" : matchTypeLabels[rule.matchType] || rule.matchType}
+              </span>
+              <span className="text-sm font-medium text-gray-900">
+                { rule.desc || '' }
               </span>
             </div>
             <div className="text-xs text-gray-500 line-clamp-2">
