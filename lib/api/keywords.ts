@@ -55,6 +55,7 @@ export interface ReplyRuleListParams {
 
 /** 创建规则入参 */
 export interface ReplyRuleCreate {
+  desc?: string
   keyword: string[]
   keyType: "predefined" | "custom"
   matchType: "exact" | "fuzzy" | "regex"
@@ -67,6 +68,7 @@ export interface ReplyRuleCreate {
 
 /** 更新规则入参 */
 export interface ReplyRuleUpdate {
+  desc?: string
   keyword?: string[]
   keyType?: "predefined" | "custom"
   matchType?: "exact" | "fuzzy" | "regex"

@@ -67,6 +67,7 @@ export function RuleDrawer({ rule, open, onClose, onSuccess }: RuleDrawerProps) 
 
       if (isEdit) {
         savedRule = await updateReplyRule(rule!.id, {
+          desc: data.desc ?? "",
           keyType: data.keyType,
           keyword: data.keyword,
           matchType: data.matchType,
@@ -78,6 +79,7 @@ export function RuleDrawer({ rule, open, onClose, onSuccess }: RuleDrawerProps) 
         addToast({ title: "更新成功", description: "规则已更新" })
       } else {
         savedRule = await createReplyRule({
+          desc: data.desc ?? "",
           keyType: data.keyType,
           keyword: data.keyword,
           matchType: data.matchType,

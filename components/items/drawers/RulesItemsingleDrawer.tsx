@@ -136,6 +136,7 @@ export function KeywordDrawer({ item, open, onClose }: KeywordDrawerProps) {
     try {
       if (editingRule) {
         await updateReplyRule(editingRule.id, {
+          desc: data.desc ?? "",
           keyType: data.keyType,
           keyword: data.keyword,
           matchType: data.matchType,
@@ -147,6 +148,7 @@ export function KeywordDrawer({ item, open, onClose }: KeywordDrawerProps) {
         addToast({ title: "更新成功", description: "规则已更新" })
       } else {
         const savedRule = await createReplyRule({
+          desc: data.desc ?? "",
           keyType: data.keyType,
           keyword: data.keyword,
           matchType: data.matchType,

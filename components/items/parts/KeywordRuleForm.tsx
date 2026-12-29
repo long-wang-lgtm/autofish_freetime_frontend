@@ -21,6 +21,7 @@ const makeItemCardPlaceholder = (itemId: string) => `[ITEM:${itemId}]`
 export const ruleSchema = z.object({
   keyType: z.enum(["predefined", "custom"]),
   keyword: z.string(),
+  desc: z.string(),
   replyContent: z.string().min(1, "回复内容不能为空"),
   matchType: z.enum(["exact", "fuzzy", "regex"]),
   priority: z.number().int().min(0),
@@ -84,6 +85,7 @@ export function KeywordRuleForm({
     defaultValues: {
       keyType: rule?.keyType || "custom",
       keyword: rule?.keyword.join("，") || "",
+      desc: rule?.desc ?? "",
       replyContent: rule?.replyContent || "",
       matchType: rule?.matchType || "exact",
       priority: rule?.priority || 0,
@@ -305,6 +307,20 @@ export function KeywordRuleForm({
                 占位符格式：{"{占位符名称}"}，商品卡片格式：[ITEM:商品ID]
               </p>
             </div>
+          </div>
+
+          {/* 📝 说明 */}
+          <div className="bg-gray-50/60 border border-gray-200 rounded-xl px-3 py-2.5 flex items-center gap-3">
+            <label className="text-xs font-semibold text-gray-600 flex-shrink-0">
+              说明
+            </label>
+            <input
+              {...register("desc")}
+              type="text"
+              maxLength={50}
+              className="flex-1 min-w-0 bg-transparent text-sm text-gray-800 placeholder:text-gray-400 outline-none"
+              placeholder="给这条规则填个说明，便于识别（选填）"
+            />
           </div>
 
           {/* 关联商品信息 / 警告 */}
