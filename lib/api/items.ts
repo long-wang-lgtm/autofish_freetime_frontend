@@ -112,7 +112,7 @@ export interface ShopItem {
   updated_at: string                   // ISO 8601 datetime
   account: AccountName
   config: ShopItemConfig | null
-  rulesCount: number | null
+  ruleCount: number | null
 }
 
 /**
