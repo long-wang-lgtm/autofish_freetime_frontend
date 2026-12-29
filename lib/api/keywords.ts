@@ -92,7 +92,7 @@ export async function fetchPredefinedKeywords(): Promise<Record<string, string>>
 export async function fetchReplyRules(
   params: ReplyRuleListParams = {}
 ): Promise<ReplyRuleListResponse> {
-  return fetchApi<ReplyRuleListResponse>("/api/keywords", {
+  return fetchApi<ReplyRuleListResponse>("/api/keywords/rules.list", {
     params: params as Record<string, string | number>,
   })
 }
