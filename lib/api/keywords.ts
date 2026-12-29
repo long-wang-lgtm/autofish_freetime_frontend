@@ -112,7 +112,7 @@ export async function updateReplyRule(
   id: number,
   data: ReplyRuleUpdate
 ): Promise<ReplyRule> {
-  return fetchApi<ReplyRule>(`/api/keywords?rid=${id}`, {
+  return fetchApi<ReplyRule>(`/api/keywords/update.rule?rid=${id}`, {
     method: "PUT",
     body: JSON.stringify(data),
   })
