@@ -243,7 +243,7 @@ export function KeywordDrawer({ item, open, onClose }: KeywordDrawerProps) {
               <span className="text-xs text-gray-400">
                 {rule.keyType === "predefined" ? "预定义" : matchTypeLabels[rule.matchType] || rule.matchType}
               </span>
-              <span className="text-sm font-medium text-gray-900">
+              <span className="text-sm font-bold text-gray-900 bg-[linear-gradient(transparent_60%,rgba(16,221,119,0.78)_60%)]">
                 { rule.desc || '' }
               </span>
             </div>
